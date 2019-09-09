@@ -1,53 +1,60 @@
-# API Dokumention
+# API Dokumentation
 
 ## Kandidaten
 `GET` `/kandidaten`:
 Get all candidates
 
-`POST` `/kandidatan`:
+`POST` `/kandidaten/?key="value"`:
 Create a new candidate
 
-`GET` `/kandidaten/<id>`:
+`GET` `/kandidaten/?id=<id>`:
 Get the candidate with the id `<id>`.
 
-`PUT` `/kandidasten/<id>`:
+`PUT` `/kandidaten/?id=<id>&key="value"`:
 Alter information of the candidate with id `<id>`.
 
 ## Kategorien
 `GET` `/kategorien`:
 Get all question categories.
 
-`POST` `/kategorien`:
+`POST` `/kategorien/?name="<string>"`:
 Create a new question category.
 
-`GET` `/kategorien/<id>`:
+`GET` `/kategorien/?id=<id>`:
 Get the category with id `<id>`.
 
-`PUT` `/kategorien/<id>`:
-Alter category with id `<id>`.
+`PUT` `/kategorien/?id=<id>&name="<string>"`:
+Alter name of category with id `<id>` to <string>.
 
 ## Fragen
 `GET` `/fragen`:
 Get all questions.
 
-`POST` `/fragen`:
+`POST` `/fragen/?key="value"`:
 Create a new question.
 
-`GET` `/fragen/<id>`:
+`GET` `/fragen/?id=<id>`:
 Get the question with the id `<id>`.
 
-`PUT` `/fragen/<id>`:
+`GET` `/fragen/?kat_id=<id>`:
+Get all questions of category with '<id>'.
+
+`PUT` `/fragen/?id=<id>&key="value"`:
 Alter information of the question with id `<id>`.
 
 ## Antworten
-`GET` `/kandidaten/<id>/antworten`:
-Get all answers of candidate with id `<id>`.
 
-`POST` `/kandidaten/<id>/antworten`:
-Create a new answer for candidate with id `<id>`.
+`GET` `/antworten/`:
+Get all answers.
 
-`GET` `/kandidaten/<id1>/antworten/<id2>`: 
-Get the answer to question with id `<id2>` of candidate with the id `<id1>`.
+`GET` `/antworten/?id=<id>`:
+Get answer with id `<id>`.
 
-`PUT` `/kandidaten/<id1>/antworten/<id2>`: 
-Alter the answer to question with id `<id2>` of candidate with id `<id1>`.
+`PUT` `/antworten/?id=<id>`: 
+Alter the answer to question with id `<id>`.
+
+`POST` `/antworten/?kand_id=<id>&key="value"`:
+Create a new answer for candidate with id `<id>` and `key`, `value` pair.
+
+`GET` `/antworten/?kand_id=<id>`: 
+Get all answers of candidate with the id `<id>`.
